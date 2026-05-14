@@ -1,0 +1,77 @@
+{% extends 'atm/base.html' %}
+{% block title %}Register — PyATM{% endblock %}
+
+{% block content %}
+<style>
+  .register-wrap { max-width: 500px; margin: 0 auto; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+</style>
+
+<div class="register-wrap">
+  <div class="card">
+    <div class="page-header">
+      <h1>Open Account</h1>
+      <p>Create your PyATM account in seconds</p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="non-field-errors">{% for err in form.non_field_errors %}{{ err }}{% endfor %}</div>
+      {% endif %}
+
+      <div class="two-col">
+        <div class="form-group">
+          <label>First Name</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}<ul class="errorlist">{% for e in form.first_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          {{ form.last_name }}
+          {% if form.last_name.errors %}<ul class="errorlist">{% for e in form.last_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        {{ form.email }}
+        {% if form.email.errors %}<ul class="errorlist">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label>4-Digit PIN</label>
+          {{ form.pin }}
+          {% if form.pin.errors %}<ul class="errorlist">{% for e in form.pin.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Confirm PIN</label>
+          {{ form.confirm_pin }}
+          {% if form.confirm_pin.errors %}<ul class="errorlist">{% for e in form.confirm_pin.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Opening Deposit (min Rs.500)</label>
+        {{ form.initial_deposit }}
+        {% if form.initial_deposit.errors %}<ul class="errorlist">{% for e in form.initial_deposit.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">CREATE ACCOUNT</button>
+    </form>
+
+    <hr class="divider">
+    <p style="text-align:center; color:#4a7090; font-size:.9rem;">
+      Already have an account? <a href="{% url 'login' %}" style="color:#00ff9d;">Sign In</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

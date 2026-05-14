@@ -1,0 +1,58 @@
+{% extends 'atm/base.html' %}
+{% block title %}Login — PyATM{% endblock %}
+
+{% block content %}
+<style>
+  .login-wrap { max-width: 440px; margin: 0 auto; }
+  .atm-logo { text-align: center; margin-bottom: 40px; }
+  .atm-logo h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 3rem; color: #00ff9d; letter-spacing: 8px;
+    text-shadow: 0 0 30px rgba(0,255,157,.4);
+  }
+  .atm-logo p { color: #4a7090; font-size: .85rem; letter-spacing: 4px; text-transform: uppercase; margin-top: 6px; }
+  .blink { animation: blink 1.2s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+
+<div class="login-wrap">
+  <div class="atm-logo">
+    <h1>◼ PYATM<span class="blink">_</span></h1>
+    <p>Secure Banking Terminal</p>
+  </div>
+
+  <div class="card">
+    <div class="page-header">
+      <h1>Sign In</h1>
+      <p>Enter your username and PIN to continue</p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="non-field-errors">{% for err in form.non_field_errors %}{{ err }}{% endfor %}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="id_pin">PIN</label>
+        {{ form.pin }}
+        {% if form.pin.errors %}<ul class="errorlist">{% for e in form.pin.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">ACCESS ACCOUNT</button>
+    </form>
+
+    <hr class="divider">
+    <p style="text-align:center; color:#4a7090; font-size:.9rem;">
+      New customer? <a href="{% url 'register' %}" style="color:#00ff9d;">Open an Account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

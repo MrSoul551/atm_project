@@ -1,0 +1,41 @@
+{% extends 'atm/base.html' %}
+{% block title %}Withdraw — PyATM{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 0 auto;">
+  <div class="card">
+    <div class="page-header">
+      <h1>⬇ Withdraw</h1>
+      <p>Available Balance: <span class="mono" style="color:#00ff9d;">₹{{ account.balance|floatformat:2 }}</span></p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="non-field-errors">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.amount.id_for_label }}">Amount (₹)</label>
+        {{ form.amount }}
+        {% if form.amount.errors %}
+        <ul class="errorlist">{% for e in form.amount.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <button type="button" class="btn btn-outline" style="flex:1; font-size:.8rem; padding:8px;" onclick="document.getElementById('id_amount').value='200'">₹200</button>
+        <button type="button" class="btn btn-outline" style="flex:1; font-size:.8rem; padding:8px;" onclick="document.getElementById('id_amount').value='500'">₹500</button>
+        <button type="button" class="btn btn-outline" style="flex:1; font-size:.8rem; padding:8px;" onclick="document.getElementById('id_amount').value='1000'">₹1000</button>
+        <button type="button" class="btn btn-outline" style="flex:1; font-size:.8rem; padding:8px;" onclick="document.getElementById('id_amount').value='2000'">₹2000</button>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" style="background:#ff4757; color:#fff;">WITHDRAW CASH</button>
+    </form>
+
+    <hr class="divider">
+    <a href="{% url 'dashboard' %}" class="btn btn-outline btn-full">← BACK TO DASHBOARD</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'atm/base.html' %}
+{% block title %}Transfer — PyATM{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 0 auto;">
+  <div class="card">
+    <div class="page-header">
+      <h1>↔ Transfer</h1>
+      <p>Available Balance: <span class="mono" style="color:#00ff9d;">₹{{ account.balance|floatformat:2 }}</span></p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="non-field-errors">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.target_account.id_for_label }}">Recipient Account Number</label>
+        {{ form.target_account }}
+        {% if form.target_account.errors %}
+        <ul class="errorlist">{% for e in form.target_account.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.amount.id_for_label }}">Amount (₹)</label>
+        {{ form.amount }}
+        {% if form.amount.errors %}
+        <ul class="errorlist">{% for e in form.amount.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <!-- Your account info for reference -->
+      <div style="background:#081018; border:1px solid #1a2f4a; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:.85rem; color:#4a7090;">
+        <span style="letter-spacing:2px; text-transform:uppercase; font-size:.7rem;">Your A/C: </span>
+        <span class="mono" style="color:#c8e0f4;">{{ account.account_number }}</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" style="background:#ffd700; color:#060a0f;">TRANSFER FUNDS</button>
+    </form>
+
+    <hr class="divider">
+    <a href="{% url 'dashboard' %}" class="btn btn-outline btn-full">← BACK TO DASHBOARD</a>
+  </div>
+</div>
+{% endblock %}

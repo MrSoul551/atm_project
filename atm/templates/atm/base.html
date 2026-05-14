@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}PyATM{% endblock %}</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #00ff9d;
+      --green2:  #00c97a;
+      --dark:    #060a0f;
+      --card:    #0b1320;
+      --border:  #1a2f4a;
+      --muted:   #4a7090;
+      --red:     #ff4757;
+      --gold:    #ffd700;
+      --mono:    'Share Tech Mono', monospace;
+      --sans:    'Rajdhani', sans-serif;
+    }
+
+    body {
+      background: var(--dark);
+      color: #c8e0f4;
+      font-family: var(--sans);
+      font-size: 16px;
+      min-height: 100vh;
+    }
+
+    /* scanline overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.15) 2px, rgba(0,0,0,.15) 4px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,19,32,.95);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-brand {
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      color: var(--green);
+      letter-spacing: 4px;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      padding: 6px 14px; border-radius: 4px;
+      font-size: .9rem; font-weight: 600; letter-spacing: 1px;
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--green); background: rgba(0,255,157,.06); }
+    .nav-links a.danger { color: var(--red); }
+    .nav-links a.danger:hover { background: rgba(255,71,87,.08); }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 860px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--green2), transparent);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header { margin-bottom: 32px; }
+    .page-header h1 {
+      font-family: var(--sans);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .page-header p { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+
+    /* ── FORMS ── */
+    .form-group { margin-bottom: 20px; }
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    input[type=text], input[type=password],
+    input[type=email], input[type=number] {
+      width: 100%;
+      background: #081018;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,255,157,.08); }
+    input::placeholder { color: #1e3a52; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border: none; border-radius: 6px;
+      font-family: var(--sans);
+      font-size: .95rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: var(--green); color: #060a0f;
+    }
+    .btn-primary:hover { background: #00e08a; box-shadow: 0 0 20px rgba(0,255,157,.3); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #c8e0f4;
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+    .btn-danger {
+      background: transparent; border: 1px solid var(--red); color: var(--red);
+    }
+    .btn-danger:hover { background: rgba(255,71,87,.1); }
+    .btn-full { width: 100%; text-align: center; margin-top: 8px; }
+
+    /* ── MESSAGES ── */
+    .messages { list-style: none; margin-bottom: 24px; }
+    .messages li {
+      padding: 12px 18px; border-radius: 6px;
+      font-size: .9rem; margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .messages .success { background: rgba(0,255,157,.08); border: 1px solid rgba(0,255,157,.3); color: var(--green); }
+    .messages .error   { background: rgba(255,71,87,.08);  border: 1px solid rgba(255,71,87,.3);  color: var(--red); }
+    .messages .info    { background: rgba(100,160,255,.08); border: 1px solid rgba(100,160,255,.3); color: #64a0ff; }
+
+    /* ── ERRORS ── */
+    .errorlist {
+      list-style: none;
+      color: var(--red);
+      font-size: .85rem;
+      margin-top: 6px;
+    }
+    .non-field-errors {
+      background: rgba(255,71,87,.08);
+      border: 1px solid rgba(255,71,87,.3);
+      border-radius: 6px;
+      padding: 12px 16px;
+      color: var(--red);
+      margin-bottom: 16px;
+      font-size: .9rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    /* ── MONO TEXT ── */
+    .mono { font-family: var(--mono); }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px; border-radius: 20px;
+      font-size: .75rem; font-weight: 700; letter-spacing: 1px;
+    }
+    .badge-green  { background: rgba(0,255,157,.12); color: var(--green); }
+    .badge-red    { background: rgba(255,71,87,.12);  color: var(--red); }
+    .badge-gold   { background: rgba(255,215,0,.12);  color: var(--gold); }
+    .badge-blue   { background: rgba(100,160,255,.12); color: #64a0ff; }
+
+    /* ── QUICK ACTIONS grid ── */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .action-card {
+      background: #081018;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 18px;
+      text-align: center;
+      text-decoration: none;
+      color: #c8e0f4;
+      transition: border-color .2s, transform .15s;
+    }
+    .action-card:hover { border-color: var(--green); transform: translateY(-2px); color: var(--green); }
+    .action-card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .action-card .label { font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; padding: 10px 14px;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px; border-bottom: 1px solid rgba(26,47,74,.5);
+      font-size: .95rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0,255,157,.02); }
+  </style>
+</head>
+<body>
+
+{% if request.session.account_id %}
+<nav>
+  <a class="nav-brand" href="{% url 'dashboard' %}">◼ PYATM</a>
+  <div class="nav-links">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'deposit' %}">Deposit</a>
+    <a href="{% url 'withdraw' %}">Withdraw</a>
+    <a href="{% url 'transfer' %}">Transfer</a>
+    <a href="{% url 'transactions' %}">History</a>
+    <a href="{% url 'change_pin' %}">PIN</a>
+    <a href="{% url 'logout' %}" class="danger">Logout</a>
+  </div>
+</nav>
+{% endif %}
+
+<div class="container">
+  {% if messages %}
+  <ul class="messages">
+    {% for msg in messages %}
+    <li class="{{ msg.tags }}">{{ msg }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

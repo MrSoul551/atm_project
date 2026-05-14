@@ -1,0 +1,50 @@
+{% extends 'atm/base.html' %}
+{% block title %}Change PIN — PyATM{% endblock %}
+
+{% block content %}
+<div style="max-width: 440px; margin: 0 auto;">
+  <div class="card">
+    <div class="page-header">
+      <h1>⚿ Change PIN</h1>
+      <p>Update your 4-digit security PIN</p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+      <div class="non-field-errors">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.current_pin.id_for_label }}">Current PIN</label>
+        {{ form.current_pin }}
+        {% if form.current_pin.errors %}
+        <ul class="errorlist">{% for e in form.current_pin.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.new_pin.id_for_label }}">New PIN</label>
+        {{ form.new_pin }}
+        {% if form.new_pin.errors %}
+        <ul class="errorlist">{% for e in form.new_pin.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.confirm_pin.id_for_label }}">Confirm New PIN</label>
+        {{ form.confirm_pin }}
+        {% if form.confirm_pin.errors %}
+        <ul class="errorlist">{% for e in form.confirm_pin.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">UPDATE PIN</button>
+    </form>
+
+    <hr class="divider">
+    <a href="{% url 'dashboard' %}" class="btn btn-outline btn-full">← BACK TO DASHBOARD</a>
+  </div>
+</div>
+{% endblock %}
